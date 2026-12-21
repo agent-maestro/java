@@ -1,0 +1,21 @@
+# Run each query separately on /skillspire/fleet, Last 1 hour.
+# 1. How many requests ended in server errors for each route?
+fields @timestamp, @message
+| filter @message like /fleet_request/
+| parse @message "method=* route=* status=* durationUs=*" as verb, route, code, micros
+| filter code like /^5/
+| stats count(*) as errors by verb, route, code
+
+# 2. Which ten requests spent the most time in the application?
+fields @timestamp, @message
+| filter @message like /fleet_request/
+| parse @message "method=* route=* status=* durationUs=*" as verb, route, code, micros
+| fields micros / 1000 as elapsedMs
+| sort elapsedMs desc
+| display @timestamp, verb, route, code, elapsedMs
+| limit 10
+
+# 3. Replace REQUEST_ID with the ID from the failed export.
+fields @timestamp, @message
+| filter @message like /REQUEST_ID/
+| sort @timestamp asc

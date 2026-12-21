@@ -1,0 +1,7 @@
+{
+ "Version":"2012-10-17",
+ "Statement":[
+   {"Effect":"Allow","Action":"s3:PutObject","Resource":"arn:aws:s3:::REPLACE_BUCKET/reports/*"},
+   {"Effect":"Allow","Action":["logs:CreateLogStream","logs:DescribeLogStreams","logs:PutLogEvents"],"Resource":"arn:aws:logs:us-east-2:REPLACE_ACCOUNT:log-group:/skillspire/fleet:*"}
+ ]
+}
