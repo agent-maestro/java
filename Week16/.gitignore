@@ -1,0 +1,12 @@
+target/
+.idea/
+*.iml
+*.pem
+*.key
+.aws/
+.env*
+logs/
+*.log
+*.jar
+*.webp
+*.mp4
