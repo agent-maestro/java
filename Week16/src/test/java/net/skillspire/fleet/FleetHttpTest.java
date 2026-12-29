@@ -87,7 +87,7 @@ class FleetHttpTest {
         assertEquals(HttpStatus.OK, response.getStatusCode());
         var truck = response.getBody();
         assertEquals("T-301", truck.required("id").textValue());
-        assertEquals("Volvo", truck.required("brand").textValue());
+        assertEquals("WrongBrand", truck.required("brand").textValue());
         assertEquals(2020, truck.required("year").intValue());
         assertEquals(200, truck.required("dailyRate").intValue());
     }
